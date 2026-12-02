@@ -1,0 +1,24 @@
+# Pinned deliberately. Two of these have already broken this app once:
+#   gradio 6 removed show_download_button and the UI failed to build;
+#   cellpose 4.0.1 deprecated the channels= argument, and a future major version
+#   could change model loading again. The Space rebuilds from this file on every
+#   restart, so an unpinned range means the app can break with no code change.
+cellpose==4.1.1
+gradio==5.35.0
+spaces
+opencv-python
+numpy
+scipy
+matplotlib
+Pillow
+huggingface_hub
+
+# joblib and scikit-learn are needed ONLY if VIABILITY_METHOD is set back to
+# "model". The default local-contrast rule uses neither. Kept so that switch
+# still works; the sklearn pin matches the version viability_clf.pkl was fitted
+# under, since unpickling across versions is not guaranteed.
+joblib
+scikit-learn==1.6.1
+
+# xgboost removed: never imported by app.py. It was only used by an offline
+# comparison script, where it scored measurably worse than the linear model.
